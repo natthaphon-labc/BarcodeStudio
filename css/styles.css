@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Barcode Studio & Sales Analytics — Custom Styles & Sticker Print Engine
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --page: #f5f7fb;
+  --ink: #172033;
+  --muted: #68758a;
+  --line: #e4e9f1;
+  --brand: #176b70;
+  --brand-dark: #12565b;
+  --brand-soft: #eaf5f4;
+  --card-shadow: 0 2px 8px rgba(23, 32, 51, 0.035), 0 12px 30px rgba(23, 32, 51, 0.035);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'Prompt', sans-serif;
+}
+
+header.no-print.bg-brand-900 {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 18px rgba(23, 32, 51, 0.045);
+  backdrop-filter: blur(14px);
+}
+
+header .max-w-7xl > .flex {
+  min-height: 76px;
+}
+
+header h1 {
+  color: var(--ink);
+  font-size: 1rem;
+  letter-spacing: -0.025em;
+}
+
+header p.text-slate-300 {
+  color: var(--muted);
+}
+
+header .bg-brand-600 {
+  background: var(--brand);
+  border-color: rgba(23, 107, 112, 0.14);
+  box-shadow: 0 5px 12px rgba(23, 107, 112, 0.18);
+}
+
+header .text-sky-200 {
+  color: #e6ffff;
+}
+
+header #badge-sticker-count {
+  color: #075985;
+}
+
+header nav {
+  max-width: 100%;
+  overflow-x: auto;
+  background: #f2f5f8 !important;
+  border: 1px solid var(--line) !important;
+  scrollbar-width: thin;
+}
+
+.tab-btn {
+  flex-shrink: 0;
+  color: #68758a;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--brand-dark);
+  background-color: #e7eeef;
+}
+
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--brand-dark);
+  box-shadow: 0 1px 4px rgba(23, 32, 51, 0.11);
+}
+
+main {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+main .bg-white.rounded-2xl {
+  border-color: var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+main .rounded-2xl.border-slate-200,
+main .rounded-xl.border-slate-200 {
+  border-color: var(--line);
+}
+
+main h2,
+main h3 {
+  letter-spacing: -0.015em;
+}
+
+main input:not([type="checkbox"]):not([type="range"]),
+main select {
+  border-color: #dce3ec;
+  color: var(--ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+main input:not([type="checkbox"]):not([type="range"]):focus,
+main select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(23, 107, 112, 0.12);
+  outline: none;
+}
+
+main button,
+#modal-add-product button,
+#modal-batch-running button,
+#modal-sales-gsheet button {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+main button:active,
+#modal-add-product button:active,
+#modal-batch-running button:active,
+#modal-sales-gsheet button:active {
+  transform: translateY(1px);
+}
+
+main button:focus-visible,
+header button:focus-visible,
+#modal-add-product button:focus-visible,
+#modal-batch-running button:focus-visible,
+#modal-sales-gsheet button:focus-visible {
+  outline: 3px solid rgba(23, 107, 112, 0.24);
+  outline-offset: 2px;
+}
+
+#excel-dropzone {
+  border-color: #cbd9dc;
+  background: linear-gradient(135deg, #f8fbfb, #f4f8fa);
+}
+
+#excel-dropzone:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+#product-table-body tr,
+#dash-product-table-body tr {
+  transition: background-color 140ms ease;
+}
+
+main table thead {
+  background: #f4f6f9;
+}
+
+main table th {
+  color: #536176;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+#product-table-body input:not([type="checkbox"]) {
+  background-color: #f8fafc;
+}
+
+#product-table-body input:not([type="checkbox"]):focus {
+  background-color: #ffffff;
+}
+
+#tab-dashboard [id^="kpi-"] {
+  letter-spacing: -0.025em;
+}
+
+#tab-dashboard .h-72,
+#tab-dashboard .h-80 {
+  min-height: 15rem;
+}
+
+#modal-add-product > div,
+#modal-batch-running > div,
+#modal-sales-gsheet > div {
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 70px rgba(23, 32, 51, 0.2);
+}
+
+#toast-container > div {
+  box-shadow: 0 12px 30px rgba(23, 32, 51, 0.18);
+}
+
+@media (max-width: 767px) {
+  header .max-w-7xl > .flex {
+    align-items: flex-start;
+  }
+
+  header nav {
+    width: 100%;
+  }
+
+  header .tab-btn {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  main {
+    padding-top: 1.25rem;
+  }
+}
+
+/* Sticker Sheet Preview Styling (Screen View) */
+.sticker-page {
+  background: #ffffff;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-content: start;
+  justify-content: start;
+}
+
+.sticker-page-badge {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.sticker-cell {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5mm 2mm;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.sticker-cell.with-border {
+  border: 0.35mm dashed #cbd5e1;
+}
+
+.sticker-test-cell {
+  color: #64748b;
+  font-size: 8px;
+}
+
+.sticker-name {
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.15;
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin-bottom: 0.5mm;
+}
+
+.sticker-barcode-svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sticker-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5mm;
+  width: 100%;
+  line-height: 1.1;
+  margin-top: 0.5mm;
+}
+
+.sticker-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.sticker-price {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   PRINT MEDIA RULES — Pixel-accurate physical sticker sheet output
+   ========================================================================== */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #tab-print {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-wrapper {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  #print-pages-container {
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  .sticker-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .sticker-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .sticker-cell.with-border {
+    border: 0.2mm dashed #94a3b8 !important;
+  }
+}
