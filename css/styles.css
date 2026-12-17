@@ -205,6 +205,30 @@ main table th {
   min-height: 15rem;
 }
 
+.print-workbench {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.print-sidebar {
+  position: sticky;
+  top: 96px;
+  max-height: calc(100dvh - 116px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.print-sidebar-controls {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.print-sidebar #custom-size-panel > .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 #modal-add-product > div,
 #modal-batch-running > div,
 #modal-sales-gsheet > div {
@@ -223,6 +247,10 @@ main table th {
 
   header nav {
     max-width: 720px;
+  }
+
+  .print-workbench {
+    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
   }
 
   #tab-generator > .grid:first-child,
@@ -269,6 +297,16 @@ main table th {
 
   #tab-dashboard [class*="lg:col-span"] {
     grid-column: span 1 / span 1;
+  }
+
+  .print-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .print-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
   }
 
   #tab-print .no-print > .flex {
@@ -475,6 +513,10 @@ main table th {
     display: block !important;
     margin: 0 !important;
     padding: 0 !important;
+  }
+
+  .print-workbench {
+    display: block !important;
   }
 
   .print-wrapper {
