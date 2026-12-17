@@ -44,7 +44,6 @@ function submitAddProduct(e) {
   e.preventDefault();
   const sku = document.getElementById("add-sku").value.trim();
   const name = document.getElementById("add-name").value.trim();
-  const category = document.getElementById("add-cat").value.trim() || "ทั่วไป";
   const price = parseFloat(document.getElementById("add-price").value) || 0;
   const copies = Math.max(1, parseInt(document.getElementById("add-copies").value, 10) || 1);
 
@@ -53,7 +52,7 @@ function submitAddProduct(e) {
     selected: true,
     sku,
     name,
-    category,
+    category: "ทั่วไป",
     price,
     copies,
   });

@@ -229,6 +229,69 @@ main table th {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.print-preview-column {
+  min-width: 0;
+}
+
+.print-preview-toolbar {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 45;
+  min-height: 44px;
+  max-width: calc(100vw - 2.5rem);
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  box-shadow: 0 14px 36px rgba(23, 32, 51, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.print-zoom-toggle {
+  display: none;
+}
+
+.print-zoom-button {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dce3ec;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.print-zoom-close {
+  display: none;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  color: #64748b;
+}
+
+.sticker-page-zoom-frame {
+  flex: 0 0 auto;
+  position: relative;
+  overflow: visible;
+  margin-top: 24px;
+}
+
+.sticker-page-scale-shell {
+  transform-origin: top left;
+  flex: 0 0 auto;
+}
+
 #modal-add-product > div,
 #modal-batch-running > div,
 #modal-sales-gsheet > div {
@@ -251,6 +314,38 @@ main table th {
 
   .print-workbench {
     grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+  }
+
+  .print-preview-toolbar {
+    display: none;
+  }
+
+  .print-preview-toolbar.open {
+    display: flex;
+  }
+
+  .print-zoom-toggle {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 46;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--brand-dark);
+    box-shadow: 0 14px 36px rgba(23, 32, 51, 0.18);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .print-zoom-close {
+    display: inline-flex;
   }
 
   #tab-generator > .grid:first-child,
@@ -332,6 +427,31 @@ main table th {
 }
 
 @media (max-width: 639px) {
+  .print-preview-toolbar {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 4.25rem;
+    max-width: none;
+    justify-content: center;
+  }
+
+  .print-zoom-toggle {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .print-preview-toolbar > div:first-child > span {
+    display: none;
+  }
+
+  .print-preview-toolbar #print-zoom-range {
+    width: 5.5rem;
+  }
+
+  .print-preview-toolbar #print-zoom-free-controls {
+    gap: 0.35rem;
+  }
+
   header h1 {
     font-size: 0.9rem;
   }
@@ -517,6 +637,18 @@ main table th {
 
   .print-workbench {
     display: block !important;
+  }
+
+  .print-preview-column {
+    display: block !important;
+  }
+
+  .sticker-page-zoom-frame,
+  .sticker-page-scale-shell {
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    transform: none !important;
   }
 
   .print-wrapper {

@@ -7,6 +7,8 @@ let currentBarcodeFormat = "CODE128";
 let currentPresetKey = "a4_40";
 let activeLayoutConfig = { ...STICKER_PRESETS.a4_40 };
 let lastSkuTransformSnapshot = null;
+let printZoomMode = "fit";
+let printZoomPercent = 100;
 
 function escapeHtml(str) {
   return String(str || "")
@@ -594,6 +596,92 @@ function resetPrintOffsets() {
   renderPrintPreview();
 }
 
+function setPrintZoom(mode, explicitValue) {
+  if (mode === "free") {
+    printZoomMode = "free";
+    printZoomPercent = Math.min(200, Math.max(25, parseInt(explicitValue, 10) || 100));
+  } else if (["25", "50", "75", "100"].includes(String(mode))) {
+    printZoomMode = "fixed";
+    printZoomPercent = parseInt(mode, 10);
+  } else {
+    printZoomMode = "fit";
+  }
+
+  const preset = document.getElementById("print-zoom-preset");
+  if (preset) preset.value = printZoomMode === "fixed" ? String(printZoomPercent) : printZoomMode;
+
+  const range = document.getElementById("print-zoom-range");
+  if (range) range.value = String(printZoomPercent);
+  const label = document.getElementById("print-zoom-label");
+  if (label) label.textContent = printZoomMode === "fit" ? "Fit" : `${printZoomPercent}%`;
+
+  applyPrintZoom();
+}
+
+function adjustPrintZoom(delta) {
+  const base = printZoomMode === "fit" ? 100 : printZoomPercent;
+  setPrintZoom("free", base + delta);
+  const preset = document.getElementById("print-zoom-preset");
+  if (preset) preset.value = "free";
+}
+
+function togglePrintZoomPanel() {
+  if (window.matchMedia("(min-width: 1101px)").matches) return;
+
+  const panel = document.getElementById("print-zoom-panel");
+  const toggle = document.getElementById("print-zoom-toggle");
+  if (!panel || !toggle) return;
+
+  const isOpen = panel.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", String(isOpen));
+  toggle.setAttribute("aria-label", isOpen ? "ปิดแว่นขยาย" : "เปิดแว่นขยาย");
+}
+
+function applyPrintZoom() {
+  const frames = document.querySelectorAll(".sticker-page-zoom-frame");
+  if (!frames.length) return;
+
+  const preview = document.querySelector(".print-wrapper");
+  let scale = printZoomPercent / 100;
+
+  if (printZoomMode === "fit") {
+    const firstFrame = frames[0];
+    const shell = firstFrame.querySelector(".sticker-page-scale-shell");
+    const page = shell?.querySelector(".sticker-page");
+    if (page) {
+      shell.style.transform = "none";
+      const pageRect = page.getBoundingClientRect();
+      const availableWidth = Math.max(200, (preview?.clientWidth || window.innerWidth) - 64);
+      const availableHeight = Math.max(300, window.innerHeight - 220);
+      scale = Math.min(availableWidth / pageRect.width, availableHeight / pageRect.height);
+      scale = Math.max(0.1, Math.min(2, scale));
+    }
+  }
+
+  const label = document.getElementById("print-zoom-label");
+  if (label) label.textContent = printZoomMode === "fit"
+    ? `${Math.round(scale * 100)}%`
+    : `${printZoomPercent}%`;
+
+  frames.forEach((frame) => {
+    const shell = frame.querySelector(".sticker-page-scale-shell");
+    const page = shell?.querySelector(".sticker-page");
+    if (!shell || !page) return;
+
+    shell.style.transform = "none";
+    const pageRect = page.getBoundingClientRect();
+    shell.style.width = `${pageRect.width}px`;
+    shell.style.height = `${pageRect.height}px`;
+    frame.style.width = `${pageRect.width * scale}px`;
+    frame.style.height = `${pageRect.height * scale + 24}px`;
+    shell.style.transform = `scale(${scale})`;
+  });
+}
+
+window.addEventListener("resize", () => {
+  if (printZoomMode === "fit") applyPrintZoom();
+});
+
 function renderPrintPreview() {
   const container = document.getElementById("print-pages-container");
   if (!container) return;
@@ -684,11 +772,15 @@ function renderPrintPreview() {
     }
 
     pagesHtml += `
-      <div class="relative mt-4">
-        <div class="no-print sticker-page-badge">แผ่นที่ ${pageIdx + 1} / ${totalPages} (${pageItems.length} ดวง)</div>
-        <div class="sticker-page"
-             style="${getStickerPageStyle(cfg)}">
-          ${cellsHtml}
+      <div class="sticker-page-zoom-frame">
+        <div class="sticker-page-scale-shell">
+          <div class="relative">
+            <div class="no-print sticker-page-badge">แผ่นที่ ${pageIdx + 1} / ${totalPages} (${pageItems.length} ดวง)</div>
+            <div class="sticker-page"
+                 style="${getStickerPageStyle(cfg)}">
+              ${cellsHtml}
+            </div>
+          </div>
         </div>
       </div>
     `;
@@ -701,6 +793,7 @@ function renderPrintPreview() {
     const h = parseInt(svg.dataset.h || "32", 10);
     renderBarcodeSvgElement(svg, svg.dataset.code, currentBarcodeFormat, h, 1.35, false);
   });
+  applyPrintZoom();
 }
 
 function triggerPrintStickers() {

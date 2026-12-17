@@ -45,6 +45,7 @@
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -431,11 +432,44 @@
       </aside>
 
       <!-- Print Preview Canvas Wrapper -->
-      <div class="bg-slate-200/80 rounded-2xl p-4 sm:p-6 overflow-x-auto border border-slate-300 print-wrapper">
-        <div id="print-pages-container" class="flex flex-col items-center gap-8">
-          <!-- Rendered Sticker Pages go here -->
+      <div class="print-preview-column">
+        <div class="bg-slate-200/80 rounded-2xl p-4 sm:p-6 overflow-auto border border-slate-300 print-wrapper">
+          <div id="print-pages-container" class="flex flex-col items-center gap-8">
+            <!-- Rendered Sticker Pages go here -->
+          </div>
         </div>
       </div>
+      </div>
+
+      <button id="print-zoom-toggle" type="button" onclick="togglePrintZoomPanel()"
+        class="print-zoom-toggle no-print" aria-label="เปิดแว่นขยาย" aria-expanded="false">
+        <i data-lucide="search" class="w-4 h-4"></i>
+        <span>แว่นขยาย</span>
+      </button>
+
+      <div id="print-zoom-panel" class="print-preview-toolbar no-print" role="group" aria-label="แว่นขยายหน้าพรีวิว">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600">แว่นขยาย</span>
+          <select id="print-zoom-preset" onchange="setPrintZoom(this.value)"
+            class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+            <option value="fit">พอดีหน้ากระดาษ</option>
+            <option value="25">25%</option>
+            <option value="50">50%</option>
+            <option value="75">75%</option>
+            <option value="100">100%</option>
+            <option value="free">กำหนดอิสระ</option>
+          </select>
+        </div>
+        <div id="print-zoom-free-controls" class="flex items-center gap-2">
+          <button type="button" onclick="adjustPrintZoom(-10)" class="print-zoom-button" aria-label="ย่อพรีวิว">−</button>
+          <input id="print-zoom-range" type="range" min="25" max="200" step="5" value="100"
+            oninput="setPrintZoom('free', this.value)" class="w-28 accent-brand-700" />
+          <button type="button" onclick="adjustPrintZoom(10)" class="print-zoom-button" aria-label="ขยายพรีวิว">+</button>
+          <span id="print-zoom-label" class="w-12 text-right text-xs font-semibold text-brand-800">100%</span>
+        </div>
+        <button type="button" onclick="togglePrintZoomPanel()" class="print-zoom-close" aria-label="ปิดแว่นขยาย">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
     </section>
 
@@ -457,7 +491,7 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2" data-html2canvas-ignore="true">
             <button onclick="downloadSampleSalesExcel()"
               class="px-3 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl flex items-center gap-1.5 transition">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
@@ -475,6 +509,18 @@
               class="px-3.5 py-2 text-xs font-medium bg-sky-600 hover:bg-sky-700 text-white rounded-xl flex items-center gap-1.5 shadow-sm transition">
               <i data-lucide="link" class="w-3.5 h-3.5"></i>
               <span>ดึงจาก Google Sheets</span>
+            </button>
+
+            <button id="btn-export-dashboard-image" onclick="exportDashboardImage()"
+              class="px-3.5 py-2 text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="image-down" class="w-3.5 h-3.5"></i>
+              <span>ดาวน์โหลดภาพ Dashboard</span>
+            </button>
+
+            <button id="btn-export-dashboard-excel" onclick="exportDashboardExcel()"
+              class="px-3.5 py-2 text-xs font-medium bg-brand-700 hover:bg-brand-800 text-white rounded-xl flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+              <span>Export ภาพลง Excel</span>
             </button>
 
             <button onclick="clearAllSales()"
@@ -505,11 +551,11 @@
               class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
           </div>
           <div class="flex items-end gap-2">
-            <button onclick="resetDashboardFilters()"
+            <button onclick="resetDashboardFilters()" data-html2canvas-ignore="true"
               class="w-full py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-xl transition">
               รีเซ็ตตัวกรอง
             </button>
-            <button onclick="exportSalesSummaryExcel()"
+            <button onclick="exportSalesSummaryExcel()" data-html2canvas-ignore="true"
               class="w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl flex items-center justify-center gap-1 transition">
               <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
               <span>Export สรุป</span>
@@ -519,6 +565,12 @@
       </div>
 
       <!-- 4 KPI Cards -->
+      <div id="dashboard-export-area" class="space-y-6">
+      <div id="dashboard-export-heading" class="hidden rounded-2xl bg-white border border-slate-200 px-6 py-5">
+        <h1 class="text-2xl font-bold text-slate-800">รายงานวิเคราะห์ยอดขาย</h1>
+        <p id="dashboard-export-subtitle" class="mt-1 text-sm text-slate-500"></p>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
@@ -594,10 +646,10 @@
         <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-semibold text-slate-800">ตารางสรุปยอดขายแยกตามสินค้า (SKU Breakdown)</h3>
-            <input id="dash-table-search" type="text" oninput="renderDashboard()" placeholder="ค้นหาสินค้าในตาราง..."
+            <input id="dash-table-search" type="text" oninput="renderDashboard()" placeholder="ค้นหาสินค้าในตาราง..." data-html2canvas-ignore="true"
               class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-600" />
           </div>
-          <div class="overflow-x-auto flex-1 max-h-80 border border-slate-200 rounded-xl">
+          <div id="dash-table-container" class="overflow-x-auto flex-1 max-h-80 border border-slate-200 rounded-xl">
             <table class="w-full text-xs text-left">
               <thead class="bg-slate-100 text-slate-700 uppercase sticky top-0 border-b border-slate-200">
                 <tr>
@@ -615,6 +667,7 @@
             </table>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -644,11 +697,7 @@
           <input id="add-name" type="text" required placeholder="เช่น เทปใสแกนใหญ่ 2 นิ้ว"
             class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
         </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">หมวดหมู่</label>
-            <input id="add-cat" type="text" value="ทั่วไป" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-          </div>
+        <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">ราคา (฿)</label>
             <input id="add-price" type="number" step="0.01" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
@@ -808,8 +857,8 @@
   <script src="js/config.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/importer.js"></script>
-  <script src="js/barcode.js"></script>
-  <script src="js/dashboard.js"></script>
+  <script src="js/barcode.js?v=zoom-controls-1"></script>
+  <script src="js/dashboard.js?v=dashboard-image-export-3"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
