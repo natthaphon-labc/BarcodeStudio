@@ -30,6 +30,14 @@ function resetDashboardFilters() {
   renderDashboard();
 }
 
+function clearAllSales() {
+  if (!confirm("ต้องการล้างรายการยอดขายทั้งหมดใช่หรือไม่?")) return;
+  salesState = [];
+  saveSalesToStorage(salesState);
+  resetDashboardFilters();
+  showToast("ล้างรายการยอดขายเรียบร้อยแล้ว", "info");
+}
+
 function getFilteredSales() {
   const cat = document.getElementById("dash-category-filter")?.value || "ALL";
   const dateFrom = document.getElementById("dash-date-from")?.value || "";

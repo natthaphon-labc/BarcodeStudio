@@ -50,7 +50,7 @@
 
   <!-- Top Navigation Bar (Hidden during print) -->
   <header class="no-print bg-brand-900 text-white shadow-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="app-header-container mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-between py-3 gap-3">
         <!-- Brand Logo -->
         <div class="flex items-center gap-3">
@@ -87,7 +87,7 @@
   </header>
 
   <!-- Main Content Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <main class="app-main flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- ===================================================================== -->
     <!-- TAB 1: BATCH BARCODE GENERATOR & IMPORT (EXCEL / GOOGLE SHEETS)       -->
@@ -473,6 +473,12 @@
               class="px-3.5 py-2 text-xs font-medium bg-sky-600 hover:bg-sky-700 text-white rounded-xl flex items-center gap-1.5 shadow-sm transition">
               <i data-lucide="link" class="w-3.5 h-3.5"></i>
               <span>ดึงจาก Google Sheets</span>
+            </button>
+
+            <button onclick="clearAllSales()"
+              class="px-3.5 py-2 text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl flex items-center gap-1.5 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>ล้างรายการ</span>
             </button>
           </div>
         </div>

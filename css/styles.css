@@ -23,6 +23,26 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: 'Prompt', sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-header-container,
+.app-main {
+  width: 100%;
+  max-width: 1800px;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (min-width: 1600px) {
+  .app-main {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
 }
 
 header.no-print.bg-brand-900 {
@@ -33,7 +53,7 @@ header.no-print.bg-brand-900 {
   backdrop-filter: blur(14px);
 }
 
-header .max-w-7xl > .flex {
+header .app-header-container > .flex {
   min-height: 76px;
 }
 
@@ -196,8 +216,24 @@ main table th {
   box-shadow: 0 12px 30px rgba(23, 32, 51, 0.18);
 }
 
+@media (max-width: 1100px) {
+  header .app-header-container > .flex {
+    min-height: 68px;
+  }
+
+  header nav {
+    max-width: 720px;
+  }
+
+  #tab-generator > .grid:first-child,
+  #tab-print > .no-print > .grid {
+    gap: 1rem;
+  }
+}
+
 @media (max-width: 767px) {
-  header .max-w-7xl > .flex {
+  header .app-header-container > .flex {
+    min-height: 0;
     align-items: flex-start;
   }
 
@@ -206,13 +242,130 @@ main table th {
   }
 
   header .tab-btn {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
-    font-size: 0.75rem;
+    flex: 1 1 0;
+    justify-content: center;
+    padding-left: 0.65rem;
+    padding-right: 0.65rem;
+    font-size: 0.72rem;
   }
 
-  main {
+  .app-main {
     padding-top: 1.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  main .bg-white.rounded-2xl,
+  main .rounded-2xl {
+    border-radius: 0.875rem;
+  }
+
+  #tab-dashboard [class*="sm:grid-cols-4"] {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  #tab-dashboard [class*="lg:grid-cols-12"] {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  #tab-dashboard [class*="lg:col-span"] {
+    grid-column: span 1 / span 1;
+  }
+
+  #tab-print .no-print > .flex {
+    align-items: stretch;
+  }
+
+  #tab-print .no-print > .flex > div:last-child {
+    width: 100%;
+  }
+
+  #tab-print .no-print > .flex > div:last-child > button {
+    flex: 1 1 0;
+  }
+
+  #toast-container {
+    left: 1rem;
+    right: 1rem;
+  }
+
+  #toast-container > div {
+    width: 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  header h1 {
+    font-size: 0.9rem;
+  }
+
+  header p.text-slate-300 {
+    max-width: 18rem;
+  }
+
+  header .app-header-container > .flex {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  header nav {
+    gap: 0.25rem;
+  }
+
+  header .tab-btn {
+    min-width: 0;
+  }
+
+  #tab-generator [class*="lg:col-span"],
+  #tab-print [class*="lg:col-span"] {
+    grid-column: span 1 / span 1;
+  }
+
+  #modal-sku-transform > div {
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  #modal-add-product > div,
+  #modal-batch-running > div,
+  #modal-sales-gsheet > div {
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 479px) {
+  header p.text-slate-300 {
+    display: none;
+  }
+
+  header .w-10.h-10 {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  header nav {
+    padding: 0.25rem;
+  }
+
+  header .tab-btn {
+    width: 33.333%;
+    min-height: 2.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  header .tab-btn span:not([id]) {
+    display: none;
+  }
+
+  header #badge-sticker-count {
+    position: absolute;
+    margin-left: 1.35rem;
+    margin-top: -1.15rem;
+  }
+
+  .app-main {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
   }
 }
 
